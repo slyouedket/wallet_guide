@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wallet Guide • AI Wallet support</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}
+:root{--bg:#f6f8fa;--paper:white;--ink:#122e43;--soft:#52687a;--line:#dce4e9;--accent:#006e64;--tint:#def6f0}
+.dark{color-scheme:dark;--paper:#162c3c;--ink:#f0fafb;--soft:#afc3cc;--line:#324b5b;--bg:#0c1f2b;--accent:#72e1ce;--tint:#17433f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+header,article,dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.wrap,main,footer{width:min(1100px,92%);margin:auto}
+.flex,.wrap,nav,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap,footer,.between{justify-content:space-between}
+.wrap{padding:15px 0}
+strong{font-size:21px;letter-spacing:-.7px}
+.logo{background:#08786e;color:white;display:grid;place-items:center;width:36px;height:36px;border-radius:11px}
+button,input,textarea{font:inherit;color:inherit;padding:10px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+button{cursor:pointer;font-weight:600;font-size:14px}
+button:hover,button.active,.badge{background:var(--tint);color:var(--accent)}
+button:disabled{opacity:.6;cursor:default}
+nav button{border:0;color:var(--soft)}
+nav{gap:4px}
+.primary,.primary:hover{background:#007367;color:white;border-color:transparent}
+.primary:hover{background:#00594f}
+main{padding:32px 0;min-height:75vh}
+.hero{background:radial-gradient(circle at 85% 45%,#146263,transparent 36%),#102e43;color:white;border-radius:22px;position:relative;overflow:hidden;padding:38px 4%}
+.hero div{position:relative;width:68%}
+.hero svg{position:absolute;right:3%;top:3%;width:30%;height:94%}
+small,.badge{font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+.hero small{color:#86edda}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(29px,4vw,44px);letter-spacing:-1.6px;line-height:1.15;margin:10px 0 22px}
+h2{letter-spacing:-.65px;font-size:24px}
+input,textarea{width:100%}
+#search{background:white;color:#152d42;padding:17px 20px;border:0;color-scheme:light}
+.hero button{margin:14px 6px 0 0;padding:4px 11px;background:#ffffff10;border:1px solid #ffffff50;color:white}
+.hero button:hover{background:#ffffff30}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article,dialog{border-radius:17px;padding:24px}
+article{margin:18px 0}
+.row{text-align:left;display:flex;align-items:center;gap:16px;padding:18px;border-radius:14px;font-size:16px;min-width:0}
+.row span{flex:1;overflow-wrap:anywhere}
+.row b{margin-left:auto;color:var(--accent);font-size:22px}
+.badge{letter-spacing:0;font:600 14px monospace;border-radius:9px;padding:10px}
+code,p,footer,.muted{color:var(--soft)}
+code{display:block;font:13px/1.65 monospace}
+a{color:var(--accent)}
+footer{font-size:14px;padding:22px 0;border-top:1px solid var(--line)}
+dialog{width:min(620px,94%);max-height:90dvh}
+dialog::backdrop{background:#071e33aa}
+li{margin-bottom:12px}
+ol{padding-left:22px}
+li::marker{color:var(--accent);font-weight:bold}
+.actions{margin:18px 0}
+label{font-weight:600;font-size:14px}
+textarea{display:block;resize:vertical;margin-top:5px;font-weight:400;font-size:16px}
+#preview{min-height:310px}
+.bar{height:8px;background:var(--tint);margin:5px 0 16px;border-radius:5px}
+.bar div{background:var(--accent);height:100%;border-radius:5px}
+:focus-visible{outline:3px solid #288de0;outline-offset:2px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero svg{display:none}.hero div{width:100%}.hero{padding:24px 18px}nav{order:3;width:100%;justify-content:space-between}nav button{padding:9px 6px;font-size:13px}main{padding:18px 0}article,dialog{padding:16px}.row{padding:13px;gap:10px}.wrap{gap:8px}}
+</style>
+<header><div class="wrap"><strong class="flex"><span class="logo"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10V7H5a2 2 0 0 1 0-4h12v4M3 5v14q0 2 2 2h15v-4"/><rect x="13" y="10" width="9" height="7" rx="2"/><path d="M16 13.5h2"/></svg></span>Wallet Guide</strong>
+<nav><button data-page="home">Guides</button><button data-page="ai">Ask AI</button><button data-page="report">Report builder</button><button data-page="stats">Activity</button></nav>
+<button id="theme">Dark mode</button></div></header>
+<main>
+<section id="home">
+<div class="hero">
+<svg viewBox="0 0 320 260" aria-hidden="true">
+<g fill="none" stroke="#8eece0" opacity=".24"><circle cx="160" cy="130" r="119"/><circle cx="160" cy="130" r="96"/><path d="M10 130h300M160 0v260" stroke-dasharray="3 7"/></g>
+<g transform="rotate(-9 160 130)"><rect x="60" y="76" width="184" height="130" rx="22" fill="#028e87"/>
+<rect x="86" y="56" width="130" height="88" rx="12" fill="#b8fff0" transform="rotate(-9 150 100)"/>
+<rect x="94" y="69" width="143" height="90" rx="12" fill="#65dfc9" transform="rotate(12 160 100)"/>
+<rect x="60" y="100" width="190" height="115" rx="20" fill="#0da699" stroke="#65dfc9" stroke-width="2"/>
+<path d="M79 115h153M80 201h151" stroke="#9efde2" stroke-dasharray="4 5"/>
+<rect x="188" y="133" width="75" height="48" rx="16" fill="#103a4a" stroke="#60e3cd" stroke-width="2"/><circle cx="209" cy="157" r="7" fill="#aff6d4"/></g>
+<path fill="#c3ffee" d="M260 32q2 19 20 21-18 2-20 21-2-19-20-21 18-2 20-21M46 158q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14"/>
+</svg>
+<div><small>AI Wallet troubleshooting</small><h1>What went wrong?</h1>
+<input type="search" id="search" aria-label="Search guides" placeholder="Search a symptom or error code">
+<button data-query="403">403</button><button data-query="429">429</button><button data-query="wallet_locked">Locked wallet</button><button data-query="approval">Approval</button></div></div>
+<div class="flex between" style="margin:26px 0 14px"><h2 id="count" aria-live="polite" style="margin:0"></h2><button id="reset">Show all</button></div>
+<p id="hint"></p><div class="grid" id="results"></div>
+<article class="flex between"><div><h3>Still stuck?</h3>Get help with a follow-up question or document the problem.</div><div class="flex"><button data-page="ai">Ask AI</button><button data-page="report">Prepare report</button></div></article>
+</section>
+<section id="report" hidden><small>Engineering handoff</small><h1>Report builder</h1>
+<p>Describe what you observed. Remove personal details, tokens and recovery words. This draft stays on the page until you copy or download it.</p>
+<article><div class="grid" id="fields"></div><div class="actions"><button class="primary" id="generate">Review report</button><button id="clear">Clear form</button></div>
+<div id="review" hidden><label>Editable report<textarea id="preview"></textarea></label><div class="actions"><button id="download" class="primary">Download .txt</button><button id="assist">Copy prompt for AI review</button></div><p id="notice" role="status"></p><textarea id="fallback" aria-label="Copy this prompt manually" hidden></textarea></div></article></section>
+<section id="ai" hidden><small>TensorPass AI Connect</small><h1>Ask AI</h1><p>Use your connected account to troubleshoot or review a report. Questions you send can reach your AI provider and use your plan allowance. Keep sensitive information out of chat.</p>
+<article><form id="activate"><label>Public site key<input id="key" placeholder="tpk_…" autocomplete="off"></label><div class="actions"><button class="primary" id="enable">Load AI chat</button><a href="https://plan.tensorpass.app/sites" target="_blank" rel="noopener">Find my site key</a></div><p>After a successful load, this browser remembers the public key.</p></form>
+<p id="chatStatus" role="status"></p><div id="chat"></div><button id="forget">Forget key and reload</button></article></section>
+<section id="stats" hidden><small>Local activity</small><h1>Your troubleshooting history</h1><p>Only this browser’s guide opens and feedback are counted. Search terms, report text and chat messages are excluded.</p><article id="summary"></article><article id="history"></article><button id="erase">Clear activity</button></section>
+</main>
+<footer><span>Independent project by slyouedket</span><div class="flex"><a href="https://tensorpass.app/help">TensorPass help ↗</a><a href="https://tensorpass.app/docs/protocol/wallet-provider">Wallet protocol ↗</a></div></footer>
+<dialog id="detail" aria-labelledby="title"><div class="flex between"><code id="error"></code><button id="closeGuide">Close ×</button></div><h2 id="title"></h2><p id="why"></p><ol id="steps"></ol><div class="actions"><button class="primary" id="prepare">Prepare a report</button><button data-page="ai">Ask AI</button></div><div class="flex" id="vote">Was this helpful? <button id="yes">Yes</button><button id="no">No</button></div><p id="thanks" role="status"></p></dialog>
+<script>
+const guides =
+[
+  [
+    "wallet_locked",
+    403,
+    [
+      "My wallet is locked",
+      "The wallet locked during a request, or the unlock window closed.",
+      "Open AI Wallet from the Chrome extensions menu.",
+      "Unlock it inside the extension.",
+      "Return to the site and try the same question again."
+    ]
+  ],
+  [
+    "no_account",
+    403,
+    [
+      "No account available",
+      "The selected account may have been removed, or Auto has no account to use.",
+      "Open AI Wallet and check which accounts are available.",
+      "Choose an existing account for this site or add one in the wallet.",
+      "Retry your question with that account selected."
+    ]
+  ],
+  [
+    "site_declined",
+    403,
+    [
+      "I declined access",
+      "The site did not receive permission to use the wallet.",
+      "If you intended to decline, no action is needed.",
+      "If you changed your mind, select Connect on the site.",
+      "Check the site address and approve only if you trust it."
+    ]
+  ],
+  [
+    "approval_needed",
+    403,
+    [
+      "No approval prompt appeared",
+      "A site requested a connection without a recent click or keystroke.",
+      "Click the site’s Connect button yourself.",
+      "Check for a wallet window and review the request.",
+      "If no prompt appears, record which button you pressed and tell the site owner."
+    ]
+  ],
+  [
+    "wallet_window_closed",
+    403,
+    [
+      "I closed the prompt",
+      "The wallet window closed before you chose an option.",
+      "Select Connect again on the site.",
+      "Keep the wallet window open while you review the request.",
+      "Choose whether to allow access."
+    ]
+  ],
+  [
+    "wallet_updated",
+    410,
+    [
+      "Asked to reload after an update",
+      "A tab opened before the extension updated can lose its connection.",
+      "Save any unfinished work on that page.",
+      "Reload the affected tab with Ctrl + R.",
+      "Try again. If it still fails, record the extension version."
+    ]
+  ],
+  [
+    "plan_inactive",
+    402,
+    [
+      "My plan appears inactive",
+      "The selected TensorPass plan has no active subscription.",
+      "Check which account the site uses in AI Wallet.",
+      "If you intended to use ChatGPT Plus, check that you selected the ChatGPT account.",
+      "If you expected an active TensorPass plan, check its subscription status before paying again."
+    ]
+  ],
+  [
+    "plan_budget_spent",
+    429,
+    [
+      "Monthly budget reached",
+      "The selected TensorPass plan has used its monthly budget.",
+      "Check the remaining allowance on the account card.",
+      "Check when your plan renews.",
+      "Wait for renewal or choose another available account after checking its costs."
+    ]
+  ],
+  [
+    "site_daily_limit",
+    429,
+    [
+      "Site daily limit reached",
+      "The site has too little daily allowance left for this request.",
+      "Check that the message includes site_daily_limit.",
+      "Try again after the daily limit resets.",
+      "If the issue repeats, tell the site owner when it happened."
+    ]
+  ]
+]
+const $=id=>document.getElementById(id)
+const read=k=>{try{return localStorage.getItem('wg2.'+k)}catch{return null}}
+function save(k,v){try{localStorage.setItem('wg2.'+k,v)}catch{}}
+function theme(dark){
+ document.documentElement.classList.toggle('dark',dark)
+ $('theme').textContent=dark?'Light mode':'Dark mode'
+}
+theme(read('theme')==='dark')
+$('theme').onclick=()=>{theme(!document.documentElement.classList.contains('dark'));save('theme',document.documentElement.className)}
+function show(page){
+ $('detail').close()
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==page)
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page))
+ if(page==='stats')stats()
+ if(page==='ai' && $('key').value && !$('enable').disabled)loadAI()
+ window.scrollTo(0,0)
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page))
+const aliases=['unlock password','missing provider gemini chatgpt','denied rejected','missing popup pop up','dismissed cancelled popup pop up','refresh upgrade','billing payment subscription','quota allowance monthly limit','quota allowance daily budget']
+function search(){
+ const q=$('search').value.trim().toLowerCase()
+ const words=q.split(/[ _-]+/).filter(w=>!['error','http','code','status','my','a','is','the','i'].includes(w))
+ let n=0
+ $('results').replaceChildren()
+ guides.forEach(([id,status,[name,reason,...steps]],i)=>{
+  const hay=[id.replaceAll('_',' '),status,name,reason,...steps,aliases[i]].join(' ').toLowerCase()
+  if(guides.some(g=>g[0]===q) && id!==q)return
+  if(!words.every(w=>hay.includes(w)))return
+  n++
+  const b=document.createElement('button')
+  b.className='row'
+  b.innerHTML='<span style="flex:none" class="badge">'+status+'</span><span>'+name+'<code>'+id+'</code></span><b>›</b>'
+  b.onclick=()=>openGuide(i)
+  $('results').append(b)
+ })
+ $('count').textContent=q?n+' matching guide'+(n===1?'':'s'):'All guides'
+ $('hint').textContent=!n?'Try a shorter phrase or the number in the error message. You can also prepare a report below.':q.includes('403')?'What happened when you tried to connect? Choose the closest symptom or match the exact wallet code.':q.includes('429')?'Does the message mention your monthly plan or the site’s daily limit?':'Select a symptom to see the steps to try.'
+ $('reset').hidden=!q
+}
+$('search').oninput=search
+function query(q){$('search').value=q;search()}
+$('reset').onclick=()=>query('')
+document.querySelectorAll('[data-query]').forEach(b=>b.onclick=()=>query(b.dataset.query))
+let log=JSON.parse(read('activity')||'[]')
+function store(){log=log.slice(0,500);save('activity',JSON.stringify(log))}
+function openGuide(i){
+ const [id,status,[name,reason,...steps]]=guides[i]
+ const event={i,time:Date.now()}
+ log.unshift(event);store()
+ $('title').textContent=name
+ $('why').textContent=reason
+ $('error').textContent=status+' / '+id
+ $('steps').replaceChildren(...steps.map(s=>{const li=document.createElement('li');li.textContent=s;return li}))
+ $('vote').hidden=false;$('thanks').textContent=''
+ for(const choice of ['yes','no'])$(choice).onclick=()=>{
+  event.vote=choice;store();$('vote').hidden=true
+  $('thanks').textContent=choice==='yes'?'Thanks for your feedback.':'Thanks. If the issue continues, prepare a report with the steps you tried.'
+ }
+ $('prepare').onclick=()=>{
+  if(inputs.some(t=>t.value.trim())&&!confirm('Replace the current report draft with a new one?'))return
+  clearForm()
+  inputs[0].value=name
+  inputs[1].value=status+' / '+id+' (selected guide, verify against the message)'
+  show('report')
+ }
+ $('detail').showModal()
+}
+$('closeGuide').onclick=()=>$('detail').close()
+function stats(){
+ const now=new Date()
+ const month=log.filter(e=>new Date(e.time).toDateString().slice(4,7)===now.toDateString().slice(4,7)&&new Date(e.time).getFullYear()===now.getFullYear())
+ const votes=month.filter(e=>e.vote)
+ $('summary').innerHTML='<h2>This month</h2><p>'+month.length+' guide opens · '+votes.filter(e=>e.vote==='yes').length+' helpful ratings out of '+votes.length+' votes</p>'
+ guides.map((g,i)=>[g[2][0],month.filter(e=>e.i===i).length]).sort((a,b)=>b[1]-a[1]).forEach(([name,n])=>{
+ if(n)$('summary').insertAdjacentHTML('beforeend',name+' · '+n+'<div class="bar"><div style="width:'+100*n/month.length+'%"></div></div>')
+ })
+ $('history').innerHTML='<h2>Recent guides</h2><p>Last 10 opens. Counts use up to 500 recent opens.</p>'
+ log.slice(0,10).forEach(e=>{
+ const b=document.createElement('button')
+ b.textContent=guides[e.i][2][0]+' · '+new Date(e.time).toLocaleString('en-GB')
+ b.onclick=()=>openGuide(e.i);$('history').append(b,document.createElement('br'))
+ })
+}
+$('erase').onclick=()=>{if(confirm('Clear guide history and ratings?')){log=[];store();stats()}}
+const labels=['Issue summary','Error code and exact message','Environment (OS, browser and wallet versions)','Time, time zone and frequency','Steps to reproduce','Expected behaviour','Actual behaviour','Troubleshooting performed and results','Customer impact','Suggested investigation areas']
+const inputs=labels.map((name,i)=>{
+ const label=document.createElement('label');label.textContent=name
+ const t=document.createElement('textarea');t.rows=i===4?4:2
+ t.oninput=()=>{$('review').hidden=true;draftChanged=false}
+ label.append(t);$('fields').append(label);return t
+})
+let draftChanged=false
+$('preview').oninput=()=>draftChanged=true
+function clearForm(){
+ inputs.forEach(t=>t.value='')
+ $('preview').value=$('fallback').value=$('notice').textContent=''
+ $('review').hidden=true;draftChanged=false
+}
+$('clear').onclick=()=>{if(confirm('Clear this draft?'))clearForm()}
+$('generate').onclick=()=>{
+ if(!inputs.some(t=>t.value.trim())){inputs[0].focus();return}
+ if(draftChanged&&!confirm('Regenerate from the form and discard edits to the preview?'))return
+ $('preview').value=inputs.map((t,i)=>labels[i]+'\n'+(t.value.trim()||'Not provided')).join('\n\n')
+ $('review').hidden=false;$('notice').textContent='Changing the form will replace preview edits on regeneration.'
+ $('fallback').hidden=true;draftChanged=false;$('preview').focus()
+}
+$('download').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$('preview').value],{type:'text/plain;charset=utf-8'}))
+ a.download='wallet-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('assist').onclick=async()=>{
+ const prompt='Review this support report in English. Separate observations from assumptions, flag missing evidence and draft a concise engineering handoff. Do not invent facts.\n\n'+$('preview').value
+ try{await navigator.clipboard.writeText(prompt);$('notice').textContent='Copied. Open Ask AI and paste the prompt after removing sensitive details.'}
+ catch{$('fallback').hidden=false;$('fallback').value=prompt;$('fallback').select();$('notice').textContent='Copy the selected text manually, then paste into Ask AI.'}
+}
+// Optional public key for deployment. Never use a private credential.
+const publicSiteKey=''
+$('key').value=read('key')||publicSiteKey
+$('forget').onclick=()=>{if(confirm('Reload and lose any unsaved report or chat?')){save('key','');location.reload()}}
+$('activate').onsubmit=e=>{e.preventDefault();loadAI()}
+async function loadAI(){
+ const key=$('key').value.trim(),status=$('chatStatus')
+ if(!/^tpk_[A-Za-z0-9_-]+$/.test(key)){status.textContent='Enter a public site key beginning with tpk_.';return}
+ if(location.protocol==='file:'){status.textContent='Run node server.mjs and open http://127.0.0.1:4173/ for chat.';return}
+ $('enable').disabled=$('key').disabled=true
+ status.textContent='Loading AI Connect…'
+ const script=document.createElement('script')
+ script.src='https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js'
+ script.dataset.siteKey=key
+ const failed=new Promise((_,reject)=>script.onerror=()=>reject(new Error('SDK unavailable')))
+ document.head.append(script)
+ try{
+ await Promise.race([customElements.whenDefined('aiconnect-chat'),failed,new Promise((_,reject)=>setTimeout(reject,15000))])
+ const chat=document.createElement('aiconnect-chat')
+ chat.setAttribute('site-key',key)
+ chat.setAttribute('variant','inline')
+ chat.setAttribute('system','You are an independent AI Wallet support guide. Answer only in English. Ask for the exact symptom if a status has several causes. For report reviews, use supplied observations, identify missing evidence and never invent details. Use only these guides for product facts. For unknown issues refer to AI Wallet Settings > Report a problem. Never ask for secrets or recovery words. '+JSON.stringify(guides))
+ $('chat').replaceChildren(chat);$('activate').hidden=true
+ save('key',key);status.textContent='Chat loaded. Try asking “Why do I see 403?”'
+ }catch{
+ script.remove();status.textContent='Chat could not load. Check your connection and try again. Guides still work offline.'
+ $('enable').disabled=$('key').disabled=false
+ }
+}
+search();show('home')
+</script></html>
